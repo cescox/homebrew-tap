@@ -1,12 +1,18 @@
 cask "gestures" do
-  version "0.3"
-  sha256 "e2ad7794cb29d8b6172a3389f73e280c31c6d8e07d9ad7a39bf33687608ce844"
+  version "0.4"
+  sha256 "d10be0015490fbe6b68c99f613c5f83568446b7edecce80bf359a1f645c44932"
 
   url "https://github.com/cescox/mac-gestures/releases/download/v#{version}/Gestures-#{version}.zip"
   name "Gestures"
   desc "Choose what your trackpad's multi-finger gestures do"
   homepage "https://github.com/cescox/mac-gestures"
 
+  livecheck do
+    url "https://github.com/cescox/mac-gestures/releases/latest/download/appcast.xml"
+    strategy :sparkle
+  end
+
+  auto_updates true
   depends_on macos: :sequoia
 
   app "Gestures.app"
@@ -17,7 +23,10 @@ cask "gestures" do
 
   uninstall quit: "com.cescox.gestures"
 
-  zap trash: "~/Library/Containers/com.cescox.gestures"
+  zap trash: [
+    "~/Library/Caches/com.cescox.gestures",
+    "~/Library/Containers/com.cescox.gestures",
+  ]
 
   caveats <<~EOS
     Gestures asks for Accessibility on its first launch (Device Control and Data Access
