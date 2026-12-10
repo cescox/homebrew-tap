@@ -1,6 +1,6 @@
 cask "gestures" do
-  version "0.4"
-  sha256 "d10be0015490fbe6b68c99f613c5f83568446b7edecce80bf359a1f645c44932"
+  version "0.5.0"
+  sha256 "d247eae895f753018b77b42ce8644f875db56ca31a60ae910bcea2bd7fab8aa6"
 
   url "https://github.com/cescox/mac-gestures/releases/download/v#{version}/Gestures-#{version}.zip"
   name "Gestures"
